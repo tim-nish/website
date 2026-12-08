@@ -4,6 +4,8 @@ Status: v1, 2026-07-18. Provenance: owner decision record 2026-07-18
 (website full-body projection adopted); owner decision record 2026-07-18
 (spec ratified with three amendments: deployment-matched canonical base,
 proposal output outside the site tree, frontmatter title authority).
+Amended 2026-12-09 by owner decision: the authoring tool's publish command,
+typed by the owner, writes a projection file and commits it (§2, §6).
 
 This is the generic public contract for how this site publishes articles.
 Authoring happens in a private articles repository that is the sole source
@@ -39,9 +41,11 @@ generated_by: <tool>@<version>  # immutable birth record
 
 Rules:
 
-- Projection files arrive **only by an explicit owner commit**. No tool,
-  pipeline, or CI job writes this directory; the generating pipeline's
-  output location is outside this repository by construction.
+- Projection files arrive **only by an explicit owner act**: a commit the
+  owner makes, or the authoring tool's publish command, which the owner
+  types and which writes the file, commits it and pushes it. No tool,
+  pipeline, or CI job writes this directory on its own; everything else the
+  generating pipeline writes stays outside this repository.
 - Projections are never edited in place. Any fix — including a title fix —
   is made on the authoring side and the projection is regenerated and
   recommitted.
@@ -87,7 +91,8 @@ worse than none.
 
 ## 6. Non-goals
 
-- Any tool-written content in this repository's site tree.
+- Tool-written content in this repository's site tree, other than a
+  projection file written by the owner-typed publish command (§2).
 - Build-time or runtime pulls of article content from private sources.
 - Editing projections in place; any CMS; dynamic/comment features.
 - Authoring authority of any kind in this repository.
