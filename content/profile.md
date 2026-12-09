@@ -1,28 +1,32 @@
 ---
 name: Tomoya Imanishi
 positioning: >
-  Building open-source agentic AI systems for reproducible scientific research
-  and software engineering.
+  I develop and run PolicyPackageManager, a system that serves a project's
+  decisions and lessons to coding agents, and I use Kogaki to publish what I
+  learn.
 bio: >
-  I develop open-source tools that transform research workflows — from
-  literature exploration and idea generation to implementation planning and
-  experimental evaluation — into reproducible, AI-assisted processes.
+  I build tools for doing real software work with coding agents.
+  PolicyPackageManager keeps what a project has decided and learned as
+  packages of small records, and serves them to an agent when it plans,
+  files or reviews work. Kogaki is a small set of scripts that writes
+  articles from those records.
 
 
-  My work is centered on large language models, autonomous agent systems, and
-  machine learning architectures. I am currently developing KagamiOS for
-  AI-assisted research planning while investigating Signature-based
-  Transformers for efficient sequence modeling.
+  Both began in August 2026 as groundwork for using newer models well, and
+  they have been my main work since. Before them I built KagamiOS, a Claude
+  Code plugin for research planning, and QuantScenarioBench, a benchmark for
+  quantitative finance.
 now: >
-  Building KagamiOS and evaluating Signature-based Transformers for
-  sequence modeling.
+  Developing PolicyPackageManager and Kogaki, and writing about what working
+  with Claude Code has taught me.
 focus_areas:
   - agentic AI systems
   - large language models
+  - knowledge management for coding agents
   - evaluation & benchmark engineering
-  - signature methods for sequence modeling
 identity_links:
   - { label: GitHub, href: https://github.com/tim-nish }
+  - { label: DEV, href: https://dev.to/timnish }
   # - { label: Hugging Face, href: TODO — add once available, per spec D-7 }
   # - { label: Zenn, href: TODO — add once available, per spec D-7 }
   # - { label: X, href: TODO — add once available, per spec D-7 }
