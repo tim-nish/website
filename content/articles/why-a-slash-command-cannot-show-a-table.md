@@ -1,7 +1,7 @@
 ---
 title: "Why a Claude Code slash command cannot simply show you a table"
 slug: why-a-slash-command-cannot-show-a-table
-source: articles@aee910aa25bb21c8ddb1f4d7c91e0b57a765a39a
+source: articles@cd4057b112db3d19f8d39a33567011e84317a0fd
 variant: site
 language: en
 published: 2026-12-09
@@ -47,7 +47,7 @@ And then it stands exactly where the multiplication command stood. The table is 
 
 The multiplication command needed only to show three rows of arithmetic. The real command needs only to show what it fetched. The table is different, but what is asked of the command is the same.
 
-So the real command does what any command would do in a shell. Its script prints the table.
+So the real command does what any command would do in a shell. The script it runs prints the table.
 
 There, that would be the end of it. What the script printed would appear on the screen exactly as printed, and the user would be looking at the table.
 
@@ -57,9 +57,9 @@ But the two are not the same, and here the old experience stops being a guide.
 
 Because in Claude Code, unlike in a shell, what a slash command's script prints does not go to the screen. It goes to the model.
 
-Then what does the user see of the table?
+Then how much of the table does the user see?
 
-First, consider what the script's printing leaves on the Claude Code screen. It does leave something: Claude Code records that the script ran and keeps what the script printed beneath that record, but it keeps it collapsed, so that the user sees a line saying that a command was run, with what the command printed folded out of sight.
+First, consider what the script's printing leaves on the Claude Code screen. It does leave something: Claude Code records that the script ran and keeps what the script printed beneath that record, but it keeps it collapsed, so that the user sees a line saying that a shell command was run, with what the script printed folded out of sight.
 
 A user who presses Ctrl+O can unfold it, but the user expected to see the table the way a shell would show it, so a table they have to go and unfold has not been shown.
 
@@ -71,7 +71,7 @@ The model was handed the table partway through a task, so it may treat the table
 
 In other words, printing was the whole of the showing in a shell, whereas in Claude Code it only delivers the table to the model, and whether the user then sees it in full depends on what the model chooses to write.
 
-So what, exactly, is the user looking at on the Claude Code screen?
+So what, exactly, is on the Claude Code screen?
 
 The answer is two kinds of output. Everything on the screen that comes back from a slash command belongs to one kind or the other, and the two are not the same thing.
 
@@ -115,11 +115,11 @@ Control lies on one side of the division and the user's eyes on the other. A she
 
 ## What the model cannot read back
 
-A command also has a second place to put its table, which is a file, and most of what a slash command produces in the course of a task (a fetched list, a status report, a grid of nine products) could be written there as readily as it could be printed. Printing asks of the command only the line that prints, and it leaves the user looking where they are already looking.
+A command also has a second place to put its table, which is a file, and most of what a slash command produces in the course of a task (a fetched list, a status report, a grid of nine products) could be written there instead of being printed. Printing asks of the command only the line that prints, and it leaves the user looking where they are already looking.
 
 Against that, the file adds work at both ends, since the command must take one more step to write the table out and the user must take one more to open what was written. This is easy to picture with the multiplication table: the nine answers are ready and the user is waiting in front of the Claude Code screen, yet the command sends them to a path on disk that the user then has to go and open. Set beside showing the table on the screen, writing it to a file inevitably looks like the long way round.
 
-When the command prints the multiplication table, the model receives the nine answers as text, and nothing tells it that the screen has folded them under a single line.
+Seen from the model's side, though, the picture changes. When the command prints the multiplication table, the model receives the nine answers as text, and nothing tells it that the screen has folded them under a single line.
 
 The model may then write the table out again, but the characters leave it and nothing comes back to show whether the columns still stand in line.
 
