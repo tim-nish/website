@@ -1,7 +1,7 @@
 ---
-title: "My coding agent made 200 tool calls and committed nothing. Every step was reasonable."
+title: "Why a coding agent that made 200 tool calls and committed nothing never stopped"
 slug: 200-tool-calls-and-no-commit
-source: articles@33bcb631ed593ae96b8b37a725d1e6f3520fba6f
+source: articles@3378f55f08bc7acf5a41973e139ea0e396abac80
 variant: site
 language: en
 published: 2026-12-16
