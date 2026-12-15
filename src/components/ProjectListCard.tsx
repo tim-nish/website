@@ -9,7 +9,7 @@ interface ProjectListCardProps {
 /** Card used by `/projects/` (Story 1.3) and `/benchmarks/` (Story 1.4). */
 function ProjectListCard({ slug, title, kind, summary, links }: ProjectListCardProps) {
   return (
-    <article className="project-list-card">
+    <article className="card project-list-card">
       <p className="project-kind-label">{kind}</p>
       <h3>
         <a href={`/projects/${slug}/`}>{title}</a>

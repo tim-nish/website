@@ -51,7 +51,7 @@ const FEATURABLE_TYPES: FeaturedItem["type"][] = ["project", "product", "publica
  * curation-order field exists in any schema).
  */
 export function collectFeaturedWork(registry: ContentRegistry, limit = 3): FeaturedItem[] {
-  const items: (FeaturedItem & { sortKey: string })[] = [];
+  const items: (FeaturedItem & { sortKey: string; rank: number })[] = [];
 
   for (const type of FEATURABLE_TYPES) {
     const records = registry.records[type] as ContentRecord<FeaturableRecord>[];
@@ -65,10 +65,11 @@ export function collectFeaturedWork(registry: ContentRegistry, limit = 3): Featu
         summary: SUMMARY[type](data),
         href: `${HREF_PREFIX[type]}${record.slug}/`,
         sortKey: RECENCY_KEY[type](data),
+        rank: typeof data.featured_rank === "number" ? data.featured_rank : Number.POSITIVE_INFINITY,
       });
     }
   }
 
-  items.sort((a, b) => b.sortKey.localeCompare(a.sortKey));
-  return items.slice(0, limit).map(({ sortKey: _sortKey, ...item }) => item);
+  items.sort((a, b) => (a.rank !== b.rank ? a.rank - b.rank : b.sortKey.localeCompare(a.sortKey)));
+  return items.slice(0, limit).map(({ sortKey: _sortKey, rank: _rank, ...item }) => item);
 }

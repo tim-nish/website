@@ -1,4 +1,6 @@
 import NewsletterCapture from "../components/NewsletterCapture";
+import RelatedList from "../components/RelatedList";
+import type { RelatedGroup } from "../content/relatedView";
 
 interface AuthorEntry {
   name: string;
@@ -23,7 +25,7 @@ export interface PublicationDetailPageProps {
   citation: string;
   supersededByTitle?: string;
   supersededBySlug?: string;
-  relatedSlugsByType?: Partial<Record<"projects" | "articles", string[]>>;
+  related?: RelatedGroup[];
 }
 
 function PublicationDetailPage({
@@ -39,9 +41,8 @@ function PublicationDetailPage({
   citation,
   supersededByTitle,
   supersededBySlug,
-  relatedSlugsByType,
+  related,
 }: PublicationDetailPageProps) {
-  const relatedEntries = Object.entries(relatedSlugsByType ?? {}).filter(([, slugs]) => (slugs?.length ?? 0) > 0);
   const emphasizedHrefs = new Set([paperLink?.href, codeLink?.href].filter(Boolean));
   const secondaryLinks = links.filter((link) => !emphasizedHrefs.has(link.href));
 
@@ -92,7 +93,7 @@ function PublicationDetailPage({
         ))}
       </p>
 
-      {bodyHtml && <div className="publication-body" dangerouslySetInnerHTML={{ __html: bodyHtml }} />}
+      {bodyHtml && <div className="prose publication-body" dangerouslySetInnerHTML={{ __html: bodyHtml }} />}
 
       <section aria-labelledby="citation-heading">
         <h2 id="citation-heading">Citation</h2>
@@ -104,18 +105,7 @@ function PublicationDetailPage({
         </button>
       </section>
 
-      {relatedEntries.length > 0 && (
-        <section aria-labelledby="related-heading">
-          <h2 id="related-heading">Related</h2>
-          <ul className="related-entities">
-            {relatedEntries.map(([type, slugs]) => (
-              <li key={type}>
-                {type}: {slugs!.join(", ")}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <RelatedList groups={related} />
 
       <div className="standard-cta">
         <NewsletterCapture variant="inline" heading="Get notified about what I build next." />

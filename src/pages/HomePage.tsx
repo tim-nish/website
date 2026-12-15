@@ -33,76 +33,102 @@ export interface HomePageProps {
 }
 
 function HomePage({ name, positioning, identityLinks, now, featuredWork, recentWriting, sections }: HomePageProps) {
+  const [lead, ...otherFeatured] = featuredWork;
+
   return (
-    <article className="home-page">
+    <div className="home-page">
       <header className="hero">
         <h1>{name}</h1>
         <p className="intro">{positioning}</p>
         <p className="identity-links">
-          {identityLinks.map((link, index) => (
-            <span key={link.href}>
-              {index > 0 && <span aria-hidden="true"> · </span>}
-              <a href={link.href}>{link.label}</a>
-            </span>
+          {identityLinks.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
           ))}
         </p>
       </header>
 
-      {now && <p className="home-now">{now}</p>}
+      {now && (
+        <p className="home-now">
+          <span className="eyebrow">Now</span>
+          {now}
+        </p>
+      )}
 
-      {featuredWork.length > 0 && (
+      {lead && (
         <section aria-labelledby="featured-work-heading">
-          <h2 id="featured-work-heading">Featured work</h2>
-          <div className="projects">
-            {featuredWork.map((item) => (
-              <article key={`${item.type}-${item.slug}`} className="home-featured-card">
-                <h3>
-                  <a href={item.href}>{item.title}</a>
-                </h3>
-                <p>{item.summary}</p>
-              </article>
-            ))}
-          </div>
+          <h2 id="featured-work-heading" className="section-heading">
+            Featured work
+          </h2>
+          <a className="feature-lead" href={lead.href}>
+            <span className="feature-lead-title">{lead.title}</span>
+            <span className="feature-lead-summary">{lead.summary}</span>
+            <span className="feature-lead-more">Read about it →</span>
+          </a>
+          {otherFeatured.length > 0 && (
+            <div className="card-grid">
+              {otherFeatured.map((item) => (
+                <article key={`${item.type}-${item.slug}`} className="card home-featured-card">
+                  <h3>
+                    <a href={item.href}>{item.title}</a>
+                  </h3>
+                  <p>{item.summary}</p>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
       )}
 
       {recentWriting.length > 0 && (
         <section aria-labelledby="recent-writing-heading">
-          <h2 id="recent-writing-heading">Recent writing</h2>
-          <div className="home-recent-writing">
-            {recentWriting.map((item) => (
-              <article key={item.slug} className="home-recent-writing-entry">
-                <h3>
-                  <a href={item.href}>{item.title}</a>
-                </h3>
-                <p className="home-recent-writing-meta">
-                  {item.date}
-                  <span className="language-badge">{item.language.toUpperCase()}</span>
-                  {item.platform && <span className="platform-badge">{item.platform}</span>}
-                </p>
-              </article>
-            ))}
+          <div className="section-heading-row">
+            <h2 id="recent-writing-heading" className="section-heading">
+              Recent writing
+            </h2>
+            <a className="section-more" href="/writing/">
+              All writing →
+            </a>
           </div>
+          <ul className="entry-list">
+            {recentWriting.map((item) => (
+              <li key={item.slug} className="entry-row">
+                <time className="entry-date" dateTime={item.date}>
+                  {item.date}
+                </time>
+                <span className="entry-main">
+                  <a href={item.href}>{item.title}</a>
+                  {item.language !== "en" && <span className="badge">{item.language.toUpperCase()}</span>}
+                  {item.platform && <span className="badge">{item.platform}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
-      <section aria-labelledby="sections-directory-heading">
-        <h2 id="sections-directory-heading">Explore</h2>
-        <ul className="sections-directory">
-          {sections.map((section) => (
-            <li key={section.label}>
-              {section.href ? <a href={section.href}>{section.label}</a> : <span>{section.label}</span>}
-              {typeof section.count === "number" && <span className="sections-directory-count"> ({section.count})</span>}
-              {section.microDescription && <span className="sections-directory-micro"> — {section.microDescription}</span>}
-            </li>
-          ))}
-        </ul>
-      </section>
+      {sections.length > 0 && (
+        <section aria-labelledby="sections-directory-heading">
+          <h2 id="sections-directory-heading" className="section-heading">
+            Explore
+          </h2>
+          <ul className="sections-directory">
+            {sections.map((section) => (
+              <li key={section.label}>
+                {section.href ? <a href={section.href}>{section.label}</a> : <span>{section.label}</span>}
+                {typeof section.count === "number" && <span className="sections-directory-count">{section.count}</span>}
+                {section.microDescription && <span className="sections-directory-micro">{section.microDescription}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="home-newsletter">
         <NewsletterCapture variant="page" heading="Get updates on new projects and benchmarks." />
       </div>
-    </article>
+    </div>
   );
 }
 

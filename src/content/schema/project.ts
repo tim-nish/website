@@ -13,6 +13,8 @@ export const projectFrontmatterSchema = z.object({
   started: yearMonthSchema,
   links: z.array(linkSchema).min(1),
   featured: z.boolean().optional().default(false),
+  // Lower comes first among featured work; records without one follow, newest first.
+  featured_rank: z.number().int().optional(),
   topics: z.array(z.string()).optional(),
   related: relatedSchema,
   citation: z.string().optional(),

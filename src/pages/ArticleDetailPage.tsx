@@ -1,4 +1,6 @@
 import NewsletterCapture from "../components/NewsletterCapture";
+import RelatedList from "../components/RelatedList";
+import type { RelatedGroup } from "../content/relatedView";
 
 interface SyndicationEntry {
   platform: string;
@@ -13,7 +15,7 @@ export interface ArticleDetailPageProps {
   bodyHtml: string;
   topics?: string[];
   syndication?: SyndicationEntry[];
-  relatedSlugsByType?: Partial<Record<"projects" | "products" | "publications", string[]>>;
+  related?: RelatedGroup[];
 }
 
 function ArticleDetailPage({
@@ -24,10 +26,8 @@ function ArticleDetailPage({
   bodyHtml,
   topics,
   syndication,
-  relatedSlugsByType,
+  related,
 }: ArticleDetailPageProps) {
-  const relatedEntries = Object.entries(relatedSlugsByType ?? {}).filter(([, slugs]) => (slugs?.length ?? 0) > 0);
-
   return (
     <article className="article-detail">
       {status === "deprecated" && (
@@ -36,13 +36,16 @@ function ArticleDetailPage({
         </p>
       )}
 
+      <p className="back-link">
+        <a href="/writing/">← Writing</a>
+      </p>
       <h1>{title}</h1>
       <p className="article-meta-line">
         {date}
         {updated && <span> · updated {updated}</span>}
       </p>
 
-      <div className="article-body" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+      <div className="prose article-body" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
 
       {topics && topics.length > 0 && (
         <p className="topic-tags">
@@ -67,18 +70,7 @@ function ArticleDetailPage({
         </p>
       )}
 
-      {relatedEntries.length > 0 && (
-        <section aria-labelledby="related-heading">
-          <h2 id="related-heading">Related</h2>
-          <ul className="related-entities">
-            {relatedEntries.map(([type, slugs]) => (
-              <li key={type}>
-                {type}: {slugs!.join(", ")}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <RelatedList groups={related} />
 
       <div className="standard-cta">
         <NewsletterCapture variant="inline" heading="Get notified about what I build next." />

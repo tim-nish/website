@@ -1,4 +1,6 @@
 import NewsletterCapture from "../components/NewsletterCapture";
+import RelatedList from "../components/RelatedList";
+import type { RelatedGroup } from "../content/relatedView";
 
 interface ProjectLink {
   label: string;
@@ -13,7 +15,7 @@ export interface ProjectDetailPageProps {
   links: ProjectLink[];
   bodyHtml?: string;
   citation?: string;
-  relatedSlugsByType?: Partial<Record<"publications" | "products" | "articles", string[]>>;
+  related?: RelatedGroup[];
 }
 
 function ProjectDetailPage({
@@ -24,16 +26,17 @@ function ProjectDetailPage({
   links,
   bodyHtml,
   citation,
-  relatedSlugsByType,
+  related,
 }: ProjectDetailPageProps) {
-  const relatedEntries = Object.entries(relatedSlugsByType ?? {}).filter(([, slugs]) => (slugs?.length ?? 0) > 0);
-
   return (
     <article className="project-detail">
       {status === "archived" && (
         <p className="lifecycle-banner">This project is archived (last active {started}).</p>
       )}
 
+      <p className="back-link">
+        <a href="/projects/">← Projects</a>
+      </p>
       <h1>{title}</h1>
       <p className="project-meta-line">
         {kind} · {status} · started {started}
@@ -47,7 +50,7 @@ function ProjectDetailPage({
         ))}
       </p>
 
-      {bodyHtml && <div className="project-body" dangerouslySetInnerHTML={{ __html: bodyHtml }} />}
+      {bodyHtml && <div className="prose project-body" dangerouslySetInnerHTML={{ __html: bodyHtml }} />}
 
       {citation && (
         <section aria-labelledby="citation-heading">
@@ -61,18 +64,7 @@ function ProjectDetailPage({
         </section>
       )}
 
-      {relatedEntries.length > 0 && (
-        <section aria-labelledby="related-heading">
-          <h2 id="related-heading">Related</h2>
-          <ul className="related-entities">
-            {relatedEntries.map(([type, slugs]) => (
-              <li key={type}>
-                {type}: {slugs!.join(", ")}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <RelatedList groups={related} />
 
       <div className="standard-cta">
         <NewsletterCapture variant="inline" heading="Get notified about what I build next." />

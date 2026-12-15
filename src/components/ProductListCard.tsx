@@ -10,7 +10,7 @@ export interface ProductListCardProps {
 /** Live/validating product card (spec §7.3): title, pain-derived tagline, platform badges, CTA link. */
 function ProductListCard({ slug, title, pain, platforms, ctaHref, ctaLabel }: ProductListCardProps) {
   return (
-    <article className="product-list-card">
+    <article className="card product-list-card">
       <h3>
         <a href={`/products/${slug}/`}>{title}</a>
       </h3>

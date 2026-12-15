@@ -23,11 +23,10 @@ function ReducedChromeLayout({ children }: ReducedChromeLayoutProps) {
       <main>{children}</main>
       <footer className="site-footer">
         <NewsletterCapture variant="footer" heading="Get notified about what I build next." />
-        <p>
+        <p className="site-footer-links">
           <a href="https://github.com/tim-nish">GitHub</a>
-          <span aria-hidden="true"> · </span>
+          <a href="https://dev.to/timnish">DEV</a>
           <a href="https://www.linkedin.com/in/nowwest/">LinkedIn</a>
-          <span aria-hidden="true"> · </span>
           <a href="mailto:tomoya.imanishi.ti@gmail.com">Email</a>
         </p>
         <p className="site-footer-copyright">© {new Date().getFullYear()} Tomoya Imanishi</p>

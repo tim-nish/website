@@ -1,12 +1,12 @@
 ---
 name: Tomoya Imanishi
 positioning: >
-  I develop and run PolicyPackageManager, a system that serves a project's
-  decisions and lessons to coding agents, and I use Kogaki to publish what I
-  learn.
+  I develop and run a policy package manager, a system that serves a
+  project's decisions and lessons to coding agents, and I use Kogaki to
+  publish what I learn.
 bio: >
   I build tools for doing real software work with coding agents.
-  PolicyPackageManager keeps what a project has decided and learned as
+  The policy package manager keeps what a project has decided and learned as
   packages of small records, and serves them to an agent when it plans,
   files or reviews work. Kogaki is a small set of scripts that writes
   articles from those records.
@@ -17,7 +17,7 @@ bio: >
   Code plugin for research planning, and QuantScenarioBench, a benchmark for
   quantitative finance.
 now: >
-  Developing PolicyPackageManager and Kogaki, and writing about what working
+  Developing the policy package manager and Kogaki, and writing about what working
   with Claude Code has taught me.
 focus_areas:
   - agentic AI systems

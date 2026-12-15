@@ -15,7 +15,7 @@ export interface BenchmarkCardProps {
 /** Rich benchmark card for `/benchmarks/` (Story 1.4) — links into `/projects/<slug>/`, the underlying record. */
 function BenchmarkCard({ slug, title, summary, leaderboardLink, datasetLinks, hasCitation }: BenchmarkCardProps) {
   return (
-    <article className="benchmark-card">
+    <article className="card benchmark-card">
       <h3>
         <a href={`/projects/${slug}/`}>{title}</a>
       </h3>

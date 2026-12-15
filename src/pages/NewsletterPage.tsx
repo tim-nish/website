@@ -13,18 +13,19 @@ export interface NewsletterPageProps {
 function NewsletterPage({ focusAreas, issues = [] }: NewsletterPageProps) {
   return (
     <article className="newsletter-page">
-      <h1>Newsletter</h1>
-      <p className="newsletter-pitch">
-        Occasional notes on what gets built here — new projects, benchmark results, and tools as they
-        ship. No fixed schedule, just signal when there's something worth sending.
+      <h1>Working notes</h1>
+      <p className="page-lede newsletter-pitch">
+        Short notes from work in progress: what I tried, what held and what did not. They appear when
+        there is something worth noting, on no fixed schedule.
         {focusAreas.length > 0 && ` Expect topics like ${focusAreas.join(", ")}.`}
       </p>
+      {issues.length === 0 && <p className="empty-note">No notes yet. Longer pieces are under <a href="/writing/">Writing</a>.</p>}
 
       <NewsletterCapture variant="page" />
 
       {issues.length > 0 && (
         <section aria-labelledby="newsletter-archive-heading">
-          <h2 id="newsletter-archive-heading">Past issues</h2>
+          <h2 id="newsletter-archive-heading">Notes so far</h2>
           <ul className="newsletter-archive-list">
             {issues.map((issue) => (
               <li key={issue.slug}>

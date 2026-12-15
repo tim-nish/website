@@ -8,7 +8,7 @@ describe("NewsletterPage — issue archive (Story 3.6)", () => {
   it("renders no archive section when there are no issues (empty-safe, NFR8)", () => {
     const html = renderToStaticMarkup(<NewsletterPage focusAreas={[]} />);
 
-    expect(html).not.toContain("Past issues");
+    expect(html).not.toContain("Notes so far");
     expect(html).not.toContain("newsletter-archive-list");
   });
 
@@ -23,7 +23,7 @@ describe("NewsletterPage — issue archive (Story 3.6)", () => {
       />,
     );
 
-    expect(html).toContain("Past issues");
+    expect(html).toContain("Notes so far");
     expect(html).toContain("Second issue");
     expect(html).toContain("First issue");
     expect(html.indexOf("Second issue")).toBeLessThan(html.indexOf("First issue"));

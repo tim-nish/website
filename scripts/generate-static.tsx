@@ -8,6 +8,7 @@ import { collectFeaturedWork } from "../src/content/featuredWork";
 import { collectNewsletterIssues } from "../src/content/newsletterView";
 import { groupProductsForIndex, resolveSuccessorLink } from "../src/content/productView";
 import { collectRecentWriting } from "../src/content/recentWriting";
+import { collectRelated } from "../src/content/relatedView";
 import { collectWritingEntries } from "../src/content/writingView";
 import { buildAtomFeed } from "../src/feed/buildFeed";
 import { collectFeedItems } from "../src/feed/feedItems";
@@ -264,7 +265,7 @@ function generateProjectsIndexPage(registry: ContentRegistry, focusAreas: string
 function generateProjectDetailPages(registry: ContentRegistry, stylesheetHref: string) {
   for (const record of registry.records.project) {
     const data = record.data as ProjectFrontmatter;
-    const relatedSlugsByType = registry.relatedBy.project[record.slug];
+    const related = collectRelated(registry, "project", record.slug);
 
     const bodyHtml = renderToStaticMarkup(
       <SiteLayout>
@@ -276,7 +277,7 @@ function generateProjectDetailPages(registry: ContentRegistry, stylesheetHref: s
           links={data.links}
           bodyHtml={record.bodyHtml || undefined}
           citation={data.citation}
-          relatedSlugsByType={relatedSlugsByType}
+          related={related}
         />
       </SiteLayout>,
     );
@@ -406,6 +407,7 @@ function generateArticleDetailPages(registry: ContentRegistry, ownerName: string
           date={data.published}
           status="published"
           bodyHtml={record.bodyHtml}
+          related={collectRelated(registry, "article", record.slug)}
         />
       </SiteLayout>,
     );
@@ -430,7 +432,7 @@ function generateArticleDetailPages(registry: ContentRegistry, ownerName: string
 
   for (const record of canonicalArticles) {
     const data = record.data;
-    const relatedSlugsByType = registry.relatedBy.article[record.slug];
+    const related = collectRelated(registry, "article", record.slug);
 
     const bodyHtml = renderToStaticMarkup(
       <SiteLayout>
@@ -442,7 +444,7 @@ function generateArticleDetailPages(registry: ContentRegistry, ownerName: string
           bodyHtml={record.bodyHtml}
           topics={data.topics}
           syndication={data.syndication}
-          relatedSlugsByType={relatedSlugsByType}
+          related={related}
         />
       </SiteLayout>,
     );
@@ -545,7 +547,7 @@ function generateProductsIndexPage(registry: ContentRegistry, stylesheetHref: st
 function generatePublicationDetailPages(registry: ContentRegistry, ownerName: string, stylesheetHref: string) {
   for (const record of registry.records.publication) {
     const data = record.data as PublicationFrontmatter;
-    const relatedSlugsByType = registry.relatedBy.publication[record.slug];
+    const related = collectRelated(registry, "publication", record.slug);
     const supersededByRecord = data.supersededBy
       ? (registry.bySlug.publication[data.supersededBy] as ContentRecord<PublicationFrontmatter> | undefined)
       : undefined;
@@ -565,7 +567,7 @@ function generatePublicationDetailPages(registry: ContentRegistry, ownerName: st
           citation={data.citation}
           supersededByTitle={supersededByRecord?.data.title}
           supersededBySlug={data.supersededBy}
-          relatedSlugsByType={relatedSlugsByType}
+          related={related}
         />
       </SiteLayout>,
     );
@@ -598,28 +600,28 @@ function generateNewsletterPage(registry: ContentRegistry, focusAreas: string[],
   );
 
   const headHtml = buildPageMetaHtml({
-    title: "Newsletter",
-    description: "Occasional notes on new projects, benchmark results, and tools as they ship.",
-    path: "/newsletter/",
+    title: "Working notes",
+    description: "Short notes from work in progress, posted when there is something worth noting.",
+    path: "/notes/",
   });
 
-  writeStaticPage("/newsletter/", headHtml, bodyHtml, stylesheetHref, NEWSLETTER_SCRIPTS);
+  writeStaticPage("/notes/", headHtml, bodyHtml, stylesheetHref, NEWSLETTER_SCRIPTS);
 }
 
 function generateHomePage(registry: ContentRegistry, profileData: ProfileData, stylesheetHref: string) {
   const featuredWork = collectFeaturedWork(registry);
   const benchmarkCount = findBenchmarkProjects(registry.records.project as ContentRecord<ProjectFrontmatter>[]).length;
 
-  // Products has no page yet (Epic 3) — shown without a href until then; folds in
-  // automatically (becomes a link) once Story 3.3 ships /products/, no code change
-  // needed to this list's shape (NFR8).
+  // The directory lists a section only when it holds something to read, so an
+  // empty section is never offered as a destination.
   const sections = [
     { label: "Projects", href: "/projects/", count: registry.records.project.length },
+    { label: "Writing", href: "/writing/", count: registry.records.article.length },
     { label: "Benchmarks", href: "/benchmarks/", count: benchmarkCount },
     { label: "Publications", href: "/publications/", count: registry.records.publication.length },
-    { label: "Products", microDescription: "Small, focused tools" },
-    { label: "Newsletter", href: "/newsletter/", microDescription: "Occasional updates on new work" },
-  ];
+    { label: "Products", href: "/products/", count: registry.records.product.length },
+    { label: "Working notes", href: "/notes/", count: registry.records["newsletter-issue"].length },
+  ].filter((section) => section.count > 0);
 
   // Spec §8.2: Home's title is the one exception to the `<Page> — <Owner name>`
   // pattern — `<Owner name> — <positioning fragment>` instead.
@@ -678,7 +680,7 @@ function main() {
     generateNotFoundPage(profileData, stylesheetHref);
   } else {
     console.log(
-      "No profile record found — skipping /, /about/, /projects/, /publications/, /newsletter/, and /404 generation.",
+      "No profile record found — skipping /, /about/, /projects/, /publications/, /notes/, and /404 generation.",
     );
   }
 

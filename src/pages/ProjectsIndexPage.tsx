@@ -19,10 +19,10 @@ function ProjectsIndexPage({ introLine, active, archived }: ProjectsIndexPagePro
   return (
     <article className="projects-index">
       <h1>Projects</h1>
-      <p className="projects-intro">{introLine}</p>
+      <p className="page-lede projects-intro">{introLine}</p>
 
       {active.length > 0 && (
-        <div className="projects">
+        <div className="card-grid projects">
           {active.map((project) => (
             <ProjectListCard key={project.slug} {...project} />
           ))}
@@ -32,7 +32,7 @@ function ProjectsIndexPage({ introLine, active, archived }: ProjectsIndexPagePro
       {archived.length > 0 && (
         <details className="projects-archive">
           <summary>Archive ({archived.length})</summary>
-          <div className="projects projects-archive-list">
+          <div className="card-grid projects projects-archive-list">
             {archived.map((project) => (
               <ProjectListCard key={project.slug} {...project} />
             ))}

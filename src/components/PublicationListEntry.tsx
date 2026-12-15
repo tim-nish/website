@@ -15,7 +15,7 @@ export interface PublicationListEntryProps {
 
 function PublicationListEntry({ slug, title, authors, venue, year, status, links }: PublicationListEntryProps) {
   return (
-    <article className="publication-list-entry">
+    <article className="card publication-list-entry">
       <h3>
         <a href={`/publications/${slug}/`}>{title}</a>
       </h3>

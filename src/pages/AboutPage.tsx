@@ -17,7 +17,7 @@ function AboutPage({ bioHtml, focusAreas, identityLinks, languagesNote }: AboutP
     <article className="about-page">
       <h1>About</h1>
 
-      <div className="about-bio" dangerouslySetInnerHTML={{ __html: bioHtml }} />
+      <div className="prose about-bio" dangerouslySetInnerHTML={{ __html: bioHtml }} />
 
       {focusAreas.length > 0 && (
         <section aria-labelledby="focus-areas-heading">
@@ -33,11 +33,10 @@ function AboutPage({ bioHtml, focusAreas, identityLinks, languagesNote }: AboutP
       <section aria-labelledby="identity-links-heading">
         <h2 id="identity-links-heading">Elsewhere</h2>
         <p className="identity-links">
-          {identityLinks.map((link, index) => (
-            <span key={link.href}>
-              {index > 0 && <span aria-hidden="true"> · </span>}
-              <a href={link.href}>{link.label}</a>
-            </span>
+          {identityLinks.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
           ))}
         </p>
       </section>

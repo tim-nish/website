@@ -12,25 +12,27 @@ export interface WritingListEntryProps {
 
 function WritingListEntry({ title, date, summary, language, platform, topics, href }: WritingListEntryProps) {
   return (
-    <article className="writing-list-entry">
-      <h3>
-        <a href={href}>{title}</a>
-      </h3>
-      <p className="writing-entry-meta">
+    <article className="entry-row writing-list-entry">
+      <time className="entry-date" dateTime={date}>
         {date}
-        <span className="language-badge">{language.toUpperCase()}</span>
-        {platform && <span className="platform-badge">{platform}</span>}
-      </p>
-      <p>{summary}</p>
-      {topics.length > 0 && (
-        <p className="topic-tags">
-          {topics.map((topic) => (
-            <span key={topic} className="topic-tag">
-              {topic}
-            </span>
-          ))}
-        </p>
-      )}
+      </time>
+      <div className="entry-main">
+        <h3>
+          <a href={href}>{title}</a>
+          {language !== "en" && <span className="badge language-badge">{language.toUpperCase()}</span>}
+          {platform && <span className="badge platform-badge">{platform}</span>}
+        </h3>
+        {summary && <p className="entry-summary">{summary}</p>}
+        {topics.length > 0 && (
+          <p className="topic-tags">
+            {topics.map((topic) => (
+              <span key={topic} className="topic-tag">
+                {topic}
+              </span>
+            ))}
+          </p>
+        )}
+      </div>
     </article>
   );
 }

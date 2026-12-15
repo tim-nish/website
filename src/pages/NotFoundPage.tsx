@@ -5,7 +5,7 @@ export interface NotFoundPageProps {
 
 function NotFoundPage({ ownerName, positioning }: NotFoundPageProps) {
   return (
-    <article className="not-found-page">
+    <div className="not-found-page">
       <h1>{ownerName}</h1>
       <p className="intro">{positioning}</p>
       <p>This page doesn't exist — but here's the rest of the site.</p>
@@ -17,16 +17,13 @@ function NotFoundPage({ ownerName, positioning }: NotFoundPageProps) {
           <a href="/projects/">Projects</a>
         </li>
         <li>
-          <a href="/benchmarks/">Benchmarks</a>
-        </li>
-        <li>
-          <a href="/publications/">Publications</a>
+          <a href="/writing/">Writing</a>
         </li>
         <li>
           <a href="/about/">About</a>
         </li>
       </ul>
-    </article>
+    </div>
   );
 }
 

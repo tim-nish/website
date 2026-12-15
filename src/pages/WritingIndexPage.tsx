@@ -6,7 +6,7 @@ export interface WritingIndexPageProps {
 
 function WritingList({ entries }: { entries: WritingListEntryProps[] }) {
   return (
-    <div className="writing-list">
+    <div className="entry-list writing-list">
       {entries.map((entry) => (
         <WritingListEntry key={entry.slug} {...entry} />
       ))}
@@ -24,63 +24,49 @@ function WritingIndexPage({ entries }: WritingIndexPageProps) {
   const canonicalEntries = entries.filter((e) => e.mode === "canonical");
   const externalEntries = entries.filter((e) => e.mode === "external");
 
+  // A view is listed only when it holds some of the entries and not all of
+  // them; a view equal to the whole list would repeat it.
+  const views = [
+    { id: "en-entries", label: "English", entries: enEntries },
+    { id: "ja-entries", label: "Japanese", entries: jaEntries },
+    { id: "canonical-entries", label: "Hosted here", entries: canonicalEntries },
+    { id: "external-entries", label: "Elsewhere", entries: externalEntries },
+  ].filter((view) => view.entries.length > 0 && view.entries.length < entries.length);
+
   return (
-    <article className="writing-index">
+    <div className="writing-index">
       <h1>Writing</h1>
-      <p className="writing-stance">
+      <p className="page-lede writing-stance">
         Writing grounded in built systems and measured results — what shipped, what broke, and what the numbers
         said.
       </p>
 
-      {entries.length > 0 && (
+      {views.length > 0 && (
         <nav aria-label="Filter writing" className="writing-filter-nav">
           <a href="#all-entries">All</a>
-          <span aria-hidden="true"> · </span>
-          <a href="#en-entries">EN</a>
-          <span aria-hidden="true"> · </span>
-          <a href="#ja-entries">JA</a>
-          <span aria-hidden="true"> · </span>
-          <a href="#canonical-entries">Canonical</a>
-          <span aria-hidden="true"> · </span>
-          <a href="#external-entries">External</a>
+          {views.map((view) => (
+            <a key={view.id} href={`#${view.id}`}>
+              {view.label}
+            </a>
+          ))}
         </nav>
       )}
 
       {entries.length > 0 && (
-        <section id="all-entries" aria-labelledby="all-entries-heading">
-          <h2 id="all-entries-heading">All</h2>
+        <section id="all-entries" aria-label="All writing">
           <WritingList entries={entries} />
         </section>
       )}
 
-      {enEntries.length > 0 && (
-        <section id="en-entries" aria-labelledby="en-entries-heading">
-          <h2 id="en-entries-heading">English</h2>
-          <WritingList entries={enEntries} />
+      {views.map((view) => (
+        <section key={view.id} id={view.id} aria-labelledby={`${view.id}-heading`}>
+          <h2 id={`${view.id}-heading`} className="section-heading">
+            {view.label}
+          </h2>
+          <WritingList entries={view.entries} />
         </section>
-      )}
-
-      {jaEntries.length > 0 && (
-        <section id="ja-entries" aria-labelledby="ja-entries-heading">
-          <h2 id="ja-entries-heading">Japanese</h2>
-          <WritingList entries={jaEntries} />
-        </section>
-      )}
-
-      {canonicalEntries.length > 0 && (
-        <section id="canonical-entries" aria-labelledby="canonical-entries-heading">
-          <h2 id="canonical-entries-heading">Hosted here</h2>
-          <WritingList entries={canonicalEntries} />
-        </section>
-      )}
-
-      {externalEntries.length > 0 && (
-        <section id="external-entries" aria-labelledby="external-entries-heading">
-          <h2 id="external-entries-heading">Elsewhere</h2>
-          <WritingList entries={externalEntries} />
-        </section>
-      )}
-    </article>
+      ))}
+    </div>
   );
 }
 

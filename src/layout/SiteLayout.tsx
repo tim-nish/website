@@ -6,13 +6,11 @@ interface SiteLayoutProps {
 }
 
 /**
- * Shared chrome for generated content pages. Primary nav now holds all 5
- * spec §7.2 items (Projects, Publications, Writing, Products, About).
- * Benchmarks and Newsletter are deliberately NOT primary-nav items per §7.2
- * ("reachable via home and footer; keep primary nav ≤ 5 items") — both are
- * linked from the footer instead. (Story 1.4 briefly put Benchmarks in the
- * primary nav; corrected in Story 1.7.) Note: `/products/<slug>/` pages use
- * ReducedChromeLayout instead of this component (spec §7.2's one exception).
+ * Shared chrome for generated content pages. The primary nav holds the three
+ * sections that have something to read (Projects, Writing, About); the footer
+ * links the smaller ones. Publications and Products return to the nav when
+ * they hold a record. `/products/<slug>/` pages use ReducedChromeLayout
+ * instead of this component.
  */
 function SiteLayout({ children }: SiteLayoutProps) {
   return (
@@ -23,9 +21,7 @@ function SiteLayout({ children }: SiteLayoutProps) {
         </a>
         <nav aria-label="Primary">
           <a href="/projects/">Projects</a>
-          <a href="/publications/">Publications</a>
           <a href="/writing/">Writing</a>
-          <a href="/products/">Products</a>
           <a href="/about/">About</a>
         </nav>
       </header>
@@ -36,15 +32,17 @@ function SiteLayout({ children }: SiteLayoutProps) {
           heading="Get updates on new projects and benchmarks."
         />
         <p className="site-footer-links">
+          <a href="/projects/">Projects</a>
+          <a href="/writing/">Writing</a>
           <a href="/benchmarks/">Benchmarks</a>
-          <span aria-hidden="true"> · </span>
-          <a href="/newsletter/">Newsletter</a>
+          <a href="/notes/">Working notes</a>
+          <a href="/about/">About</a>
+          <a href="/feed.xml">Feed</a>
         </p>
-        <p>
+        <p className="site-footer-links">
           <a href="https://github.com/tim-nish">GitHub</a>
-          <span aria-hidden="true"> · </span>
+          <a href="https://dev.to/timnish">DEV</a>
           <a href="https://www.linkedin.com/in/nowwest/">LinkedIn</a>
-          <span aria-hidden="true"> · </span>
           <a href="mailto:tomoya.imanishi.ti@gmail.com">Email</a>
         </p>
         <p className="site-footer-copyright">© {new Date().getFullYear()} Tomoya Imanishi</p>

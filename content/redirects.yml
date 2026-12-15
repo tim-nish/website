@@ -6,3 +6,6 @@
 # old name from the current site's copy or history.
 - source: /projects/prism/
   destination: /projects/kagamios/
+# The section once called "Newsletter" is "Working notes" since 2026-12-15.
+- source: /newsletter/
+  destination: /notes/
