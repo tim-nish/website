@@ -204,6 +204,43 @@ summary: >
 Optional archived body, or omit and link to the ESP-hosted archive instead.
 ```
 
+## `trial`
+
+`content/trials/<slug>.md`
+
+A trial report that belongs to a project. Its page is
+`/projects/<project>/trials/<slug>/`; it is in the sitemap, not in the feed and not
+in the Writing index, and there is no index page at `/projects/<project>/trials/`.
+The project's own body links to its trials by hand.
+
+| Field | Required | Meaning |
+|---|---|---|
+| `slug` | yes | the last part of the address |
+| `title` | yes | the page title; a sentence stating the result |
+| `project` | yes | the slug of an existing `project` record |
+| `date` | yes | `YYYY-MM-DD`, the day of publication |
+| `summary` | yes | one or two sentences; used as the page's meta description |
+| `updated` | no | `YYYY-MM-DD` |
+
+A `project` value that names no project record fails `npm run validate:content`,
+naming the file and the missing slug. Two trials may not share a slug, whatever
+their project.
+
+```yaml
+---
+slug: my-trial-2026-12
+title: The change halved the number of missed findings
+project: my-project-slug
+date: 2026-12-21
+summary: >
+  One or two sentences stating what was measured and what it showed.
+---
+
+The report body, in markdown. It may hold plain HTML for figures (`<figure>`,
+`class="wide"`, the colour classes `c1` to `c5`), styled by the rules in
+`src/styles.css` under "figures in a record's body".
+```
+
 ---
 
 ## Editorial checklist before publishing any record (spec §9)

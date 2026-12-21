@@ -145,6 +145,7 @@ export function loadContentRegistry(options: LoadOptions = {}): ContentRegistry 
     publication: [],
     article: [],
     "newsletter-issue": [],
+    trial: [],
   };
 
   // profile is a singleton file directly under contentDir.
@@ -209,6 +210,7 @@ export function loadContentRegistry(options: LoadOptions = {}): ContentRegistry 
     publication: {},
     article: {},
     "newsletter-issue": {},
+    trial: {},
   };
   for (const type of CONTENT_TYPES) {
     for (const record of records[type]) {
@@ -226,6 +228,17 @@ export function loadContentRegistry(options: LoadOptions = {}): ContentRegistry 
     }
   }
 
+  // A trial belongs to a project: its `project` must name an existing project record.
+  for (const record of records.trial) {
+    const project = (record.data as { project: string }).project;
+    if (!bySlug.project[project]) {
+      errors.push({
+        file: record.filePath,
+        message: `project references unresolvable slug "${project}" (no project with that slug)`,
+      });
+    }
+  }
+
   const relatedBy: Record<ContentType, Record<string, InverseRelations>> = {
     profile: {},
     project: {},
@@ -233,6 +246,7 @@ export function loadContentRegistry(options: LoadOptions = {}): ContentRegistry 
     publication: {},
     article: {},
     "newsletter-issue": {},
+    trial: {},
   };
 
   for (const type of CONTENT_TYPES) {
