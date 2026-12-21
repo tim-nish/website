@@ -15,6 +15,21 @@ describe("loadContentRegistry — good fixtures", () => {
     expect(registry.records.article).toHaveLength(3);
     expect(registry.records.product).toHaveLength(2);
     expect(registry.records["newsletter-issue"]).toHaveLength(1);
+    expect(registry.records.trial).toHaveLength(1);
+  });
+
+  it("loads a trial record with its project reference resolved", () => {
+    const registry = loadContentRegistry({ contentDir: path.join(FIXTURES_ROOT, "good") });
+    const trial = registry.bySlug.trial["sample-trial"];
+
+    expect(trial).toBeDefined();
+    expect(trial.data).toMatchObject({
+      slug: "sample-trial",
+      project: "sample-project",
+      date: "2026-12-21",
+      updated: "2026-12-22",
+    });
+    expect(registry.bySlug.project["sample-project"]).toBeDefined();
   });
 
   it("loads a variant: site projection with its frontmatter contract intact", () => {
@@ -175,6 +190,35 @@ describe("loadContentRegistry — failure modes (AC2/AC3)", () => {
     expect(() => loadContentRegistry({ contentDir: bad("product-invalid-platform") })).toThrow(
       ContentValidationErrors,
     );
+  });
+
+  it("fails a trial whose project names no project record, naming the file and the slug", () => {
+    try {
+      loadContentRegistry({ contentDir: bad("trial-unresolved-project") });
+      throw new Error("expected loadContentRegistry to throw");
+    } catch (error) {
+      expect(error).toBeInstanceOf(ContentValidationErrors);
+      const errs = (error as ContentValidationErrors).errors;
+      expect(
+        errs.some(
+          (e) => e.file.endsWith(path.join("trials", "broken.md")) && e.message.includes('"no-such-project"'),
+        ),
+      ).toBe(true);
+      expect((error as ContentValidationErrors).message).toContain("trials/broken.md");
+      expect((error as ContentValidationErrors).message).toContain("no-such-project");
+    }
+  });
+
+  it("fails two trials that share one slug, even under different projects", () => {
+    try {
+      loadContentRegistry({ contentDir: bad("trial-duplicate-slug") });
+      throw new Error("expected loadContentRegistry to throw");
+    } catch (error) {
+      expect(error).toBeInstanceOf(ContentValidationErrors);
+      const errs = (error as ContentValidationErrors).errors;
+      expect(errs).toHaveLength(1);
+      expect(errs[0].message).toContain('duplicate slug "shared-trial"');
+    }
   });
 
   it("fails the build when a publication's supersededBy references an unresolvable slug", () => {

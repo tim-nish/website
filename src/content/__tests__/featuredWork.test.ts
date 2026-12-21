@@ -10,6 +10,7 @@ function emptyRegistry(): ContentRegistry {
     publication: [],
     article: [],
     "newsletter-issue": [],
+    trial: [],
   };
   return {
     records: structuredClone(empty) as ContentRegistry["records"],

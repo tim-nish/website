@@ -207,6 +207,7 @@ amend this section (not silently diverge) if one stops being true.
 | `publication` | many | no (arXiv/venue canonical; record here) | `preprint`, `published`, `superseded` |
 | `article` | many | `canonical` (hosted here) or `external` (pointer) | `published`, `updated`, `deprecated` |
 | `newsletter-issue` | many | optional archive (Phase 3) | `sent` |
+| `trial` | many | yes | — |
 | `identity-link` | few | no (pointers: GitHub, HF, Zenn, X, LinkedIn, Bluesky, email) | — |
 
 Notes:
@@ -380,6 +381,7 @@ picks one and enforces it with redirects).
 /                          Home (hub)
 /projects/                 Index: all projects, grouped/filterable by kind & status
 /projects/<slug>/          Project detail (benchmarks, libraries, plugins, systems)
+/projects/<slug>/trials/<trial>/   Trial report under a project
 /benchmarks/               Curated view: projects where kind=benchmark
 /products/                 Index: live products; validating optionally unlisted; retired collapsed
 /products/<slug>/          Product landing page (all lifecycle states)

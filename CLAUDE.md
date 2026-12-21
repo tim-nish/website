@@ -21,7 +21,7 @@ Development happens inside the dev container (`.devcontainer/`): Node 22, GitHub
 
 See `docs/architecture.md` for the full design; in brief:
 
-- `content/` — markdown + YAML frontmatter records (source of truth): `profile.md`, `projects/`, `products/`, `publications/`, `articles/`, `newsletter-issues/`, `redirects.yml`
+- `content/` — markdown + YAML frontmatter records (source of truth): `profile.md`, `projects/`, `products/`, `publications/`, `articles/`, `newsletter-issues/`, `trials/`, `redirects.yml`
 - `src/content/` — zod schemas (`schema/`) + the build-time loader/validator (`load.ts`) that produces the typed, in-memory content registry
 - `src/pages/` — one component per route, consumed only by `scripts/generate-static.tsx` (rendered via `react-dom/server`, never hydrated client-side)
 - `src/components/` — presentational components used by the page templates

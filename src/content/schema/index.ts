@@ -4,6 +4,7 @@ import { productFrontmatterSchema } from "./product";
 import { profileFrontmatterSchema } from "./profile";
 import { projectFrontmatterSchema } from "./project";
 import { publicationFrontmatterSchema } from "./publication";
+import { trialFrontmatterSchema } from "./trial";
 
 export const CONTENT_TYPES = [
   "profile",
@@ -12,6 +13,7 @@ export const CONTENT_TYPES = [
   "publication",
   "article",
   "newsletter-issue",
+  "trial",
 ] as const;
 
 export type ContentType = (typeof CONTENT_TYPES)[number];
@@ -23,6 +25,7 @@ export const CONTENT_TYPE_DIRS: Record<Exclude<ContentType, "profile">, string> 
   publication: "publications",
   article: "articles",
   "newsletter-issue": "newsletter-issues",
+  trial: "trials",
 };
 
 export const CONTENT_TYPE_SCHEMAS = {
@@ -32,6 +35,7 @@ export const CONTENT_TYPE_SCHEMAS = {
   publication: publicationFrontmatterSchema,
   article: articleFrontmatterSchema,
   "newsletter-issue": newsletterIssueFrontmatterSchema,
+  trial: trialFrontmatterSchema,
 } as const;
 
 export * from "./article";
@@ -41,3 +45,4 @@ export * from "./product";
 export * from "./profile";
 export * from "./project";
 export * from "./publication";
+export * from "./trial";

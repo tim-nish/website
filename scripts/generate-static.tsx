@@ -9,6 +9,7 @@ import { collectNewsletterIssues } from "../src/content/newsletterView";
 import { groupProductsForIndex, resolveSuccessorLink } from "../src/content/productView";
 import { collectRecentWriting } from "../src/content/recentWriting";
 import { collectRelated } from "../src/content/relatedView";
+import { collectTrialPages } from "../src/content/trialView";
 import { collectWritingEntries } from "../src/content/writingView";
 import { buildAtomFeed } from "../src/feed/buildFeed";
 import { collectFeedItems } from "../src/feed/feedItems";
@@ -49,6 +50,7 @@ import ProjectDetailPage from "../src/pages/ProjectDetailPage";
 import ProjectsIndexPage from "../src/pages/ProjectsIndexPage";
 import PublicationDetailPage from "../src/pages/PublicationDetailPage";
 import PublicationsIndexPage from "../src/pages/PublicationsIndexPage";
+import { renderTrialPage } from "../src/pages/renderTrialPage";
 import WritingIndexPage from "../src/pages/WritingIndexPage";
 import { buildRedirectStubHtml, loadRedirects } from "../src/redirects/redirects";
 import { assertTrailingSlashPolicy } from "../src/routing/trailingSlashPolicy";
@@ -467,6 +469,16 @@ function generateArticleDetailPages(registry: ContentRegistry, ownerName: string
   }
 }
 
+// A trial report lives under its project's address. It is in the sitemap (every
+// written page is) but not in the feed or the Writing index, and there is no index
+// page at /projects/<project>/trials/.
+function generateTrialPages(registry: ContentRegistry, ownerName: string, stylesheetHref: string) {
+  for (const view of collectTrialPages(registry)) {
+    const { headHtml, bodyHtml } = renderTrialPage(view, ownerName);
+    writeStaticPage(view.path, headHtml, bodyHtml, stylesheetHref, NEWSLETTER_SCRIPTS);
+  }
+}
+
 function generateProductDetailPages(registry: ContentRegistry, stylesheetHref: string) {
   for (const record of registry.records.product as ContentRecord<ProductFrontmatter>[]) {
     const data = record.data;
@@ -676,11 +688,12 @@ function main() {
     generatePublicationDetailPages(registry, profileData.name, stylesheetHref);
     generateWritingIndexPage(registry, stylesheetHref);
     generateArticleDetailPages(registry, profileData.name, stylesheetHref);
+    generateTrialPages(registry, profileData.name, stylesheetHref);
     generateNewsletterPage(registry, profileData.focus_areas, stylesheetHref);
     generateNotFoundPage(profileData, stylesheetHref);
   } else {
     console.log(
-      "No profile record found — skipping /, /about/, /projects/, /publications/, /notes/, and /404 generation.",
+      "No profile record found — skipping /, /about/, /projects/, /publications/, /notes/, trial reports, and /404 generation.",
     );
   }
 
