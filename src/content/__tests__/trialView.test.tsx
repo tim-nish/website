@@ -63,6 +63,13 @@ describe("trial report pages", () => {
     expect(bodyHtml).toContain('class="standard-cta"');
   });
 
+  it("prints the record's label in place of Trial report when one is given", () => {
+    const { bodyHtml } = renderTrialPage({ ...pages[0], label: "Design report" }, "Fixture Person");
+
+    expect(bodyHtml).toContain("Design report · 2026-12-21");
+    expect(bodyHtml).not.toContain("Trial report");
+  });
+
   it("omits the updated part when the trial has no updated date", () => {
     const { bodyHtml } = renderTrialPage({ ...pages[0], updated: undefined }, "Fixture Person");
 

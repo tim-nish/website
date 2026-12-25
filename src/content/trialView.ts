@@ -8,6 +8,7 @@ export interface TrialPageView {
   summary: string;
   date: string;
   updated?: string;
+  label?: string;
   projectTitle: string;
   projectPath: string;
   bodyHtml: string;
@@ -33,6 +34,7 @@ export function collectTrialPages(registry: ContentRegistry): TrialPageView[] {
       summary: data.summary,
       date: data.date,
       updated: data.updated,
+      label: data.label,
       projectTitle: project.data.title,
       projectPath: `/projects/${data.project}/`,
       bodyHtml: record.bodyHtml,

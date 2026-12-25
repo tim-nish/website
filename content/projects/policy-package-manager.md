@@ -43,6 +43,12 @@ Two more things go wrong as the file grows. A rule is kept without the reason it
 
 The model is the one you already use. The server only reads files.
 
+## How a ruling is recorded
+
+What the owner settles in conversation is drafted by the agent as statutes: single sentences, each marked as a definition, a responsibility or a constraint. Once the owner approves them, the steps of the development workflow fetch them and check new work against them.
+
+<p><a href="/projects/policy-package-manager/trials/statutes-2026-12/">Read the design report: Rulings made in conversation are recorded as statutes, and the workflow checks them →</a></p>
+
 ## Packages
 
 A package can hold one project's own decisions, and it can be built from a published text such as a security standard. The same commands serve both.

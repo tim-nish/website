@@ -12,6 +12,7 @@ export function renderTrialPage(view: TrialPageView, ownerName: string): { headH
         title={view.title}
         date={view.date}
         updated={view.updated}
+        label={view.label}
         projectTitle={view.projectTitle}
         projectPath={view.projectPath}
         bodyHtml={view.bodyHtml}

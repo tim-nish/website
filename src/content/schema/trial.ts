@@ -11,6 +11,8 @@ export const trialFrontmatterSchema = z.object({
   date: dateSchema,
   summary: summarySchema,
   updated: dateSchema.optional(),
+  // The word before the date on the page; "Trial report" when absent.
+  label: z.string().min(1).optional(),
 });
 
 export type TrialFrontmatter = z.infer<typeof trialFrontmatterSchema>;
