@@ -1,7 +1,7 @@
 ---
 title: "Why a reviewer, a new colleague and Claude read the same sentence differently"
 slug: why-readers-read-the-same-sentence-differently
-source: articles@f1275500690f6960b8be5ef32fe41e581521d542
+source: articles@84e7a56d355f9cd69436df6b0afa3a49489faf40
 variant: site
 language: en
 published: 2026-12-25
@@ -48,7 +48,7 @@ The third error is a responsibility written as prohibitions. Suppose the file sa
 
 ## A norm is used according to its kind
 
-Earlier, three errors were described: a prohibition standing in for a definition, a prohibition written inside a definition, and a responsibility written as prohibitions. What matters here is that every sentence involved was clear to its author and said something the project really wanted. Even so, Claude objected to a controller that only checked the format of a date, a reader collecting prohibitions passed over the line about migrations, and a nightly job issued refunds without breaking a single line.
+Earlier, three errors were described: a prohibition standing in for a definition, a prohibition written inside a definition, and a responsibility written as prohibitions. What matters here is that every sentence involved was clear to its author and said something the project really wanted. Even so, Claude objected to a controller that only checked the format of a date, and a nightly job issued refunds without breaking a single line.
 
 All three errors have one cause, which is that the kind of the norm was left ambiguous. A constraint was the only record of what business logic is, so it was made to do a definition's work. In the migration line a constraint sat inside a definition and was read as description, and the refund lines scattered one responsibility across constraints that each covered a single module.
 
