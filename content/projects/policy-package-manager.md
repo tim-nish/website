@@ -18,12 +18,13 @@ related:
   projects: [kogaki]
 ---
 
-<p class="status-note">This page is still being written. For now it mainly points to the two reports published so far. It will be filled in as more are added.</p>
+<p class="status-note">This page is still being written. For now it mainly points to the three reports published so far. It will be filled in as more are added.</p>
 
 A policy package manager keeps what a project has decided and learned as packages of small records. When a coding agent plans, files or reviews work, it is given the records that apply to that work, and only those.
 
 ## Reports
 
+- **[Can a book on women's dress advise a minister of state? Its vocabulary keeps a model from finding what applies](/projects/policy-package-manager/trials/maxims-2026-12/)** A trial report. A model passes over a lesson that is worded in the vocabulary of another field. Restated as a maxim, without that vocabulary, a package built from a book on dress put more than three times as many of its records into advice on questions from other fields, and a package whose lessons already speak generally put in fewer.
 - **[Rulings made in conversation are recorded as statutes, and the workflow checks them](/projects/policy-package-manager/trials/statutes-2026-12/)** A design report. What the owner settles in conversation is drafted by the agent as statutes: single sentences, each marked as a definition, a responsibility or a constraint. Once the owner approves them, the steps of the development workflow fetch them and check new work against them.
 - **[A handbook decides what a review is about](/projects/policy-package-manager/trials/fprime-review-2026-12/)** A trial report. One model reviewed NASA's F Prime with the same question, and only what the session was given first changed. A package built from a published handbook decided what the review was about, down to the particular subjects.
 
